@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한민국 구석구석 - 올인원 여행 코스 & 발자국 플래너</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 카카오맵 SDK (본인의 JavaScript 키로 교체) -->
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=87ef40838c25d293d00912fe109a48af"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🇰🇷 대한민국 구석구석 올인원 여행 플래너</div>
+    <div class="auth-area">
+      <span id="user-display" class="user-badge hidden"></span>
+      <button id="btn-open-auth" class="btn btn-primary">로그인 / 회원가입</button>
+      <button id="btn-logout" class="btn btn-outline hidden">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 카테고리 탭 -->
+    <section class="category-bar">
+      <button class="cat-btn active" data-type="12">🏛️ 관광지</button>
+      <button class="cat-btn" data-type="15">🎉 축제/공연</button>
+      <button class="cat-btn" data-type="39">🍽️ 음식점</button>
+      <button class="cat-btn" data-type="32">🏨 숙박시설</button>
+    </section>
+
+    <!-- 지역 및 키워드 검색 바 -->
+    <section class="search-bar">
+      <select id="filter-area">
+        <option value="">전국 전체</option>
+        <option value="1">서울</option>
+        <option value="2">인천</option>
+        <option value="3">대전</option>
+        <option value="4">대구</option>
+        <option value="5">광주</option>
+        <option value="6">부산</option>
+        <option value="7">울산</option>
+        <option value="8">세종</option>
+        <option value="31">경기도</option>
+        <option value="32">강원특별자치도</option>
+        <option value="33">충청북도</option>
+        <option value="34">충청남도</option>
+        <option value="35">경상북도</option>
+        <option value="36">경상남도</option>
+        <option value="37">전북특별자치도</option>
+        <option value="38">전라남도</option>
+        <option value="39">제주도</option>
+      </select>
+      <input type="text" id="search-keyword" placeholder="키워드 검색 (예: 경주, 한옥마을, 해운대)" />
+      <button id="btn-search" class="btn btn-primary">검색</button>
+      <button id="btn-reset" class="btn btn-secondary">초기화</button>
+    </section>
+
+    <!-- 메인 3대 화면 전환 탭 -->
+    <div class="main-tabs">
+      <button class="view-tab active" data-view="explore">🗺️ 여행지 탐색 & 코스 짜기</button>
+      <button class="view-tab" data-view="footprints">👣 나의 여행 발자국 (<span id="fp-count">0</span>)</button>
+      <button class="view-tab" data-view="courses">🧳 저장된 여행 코스 (<span id="course-count">0</span>)</button>
+    </div>
+
+    <!-- 화면 1: 지도 + 검색 결과(주변 3km 탐색 포함) + 여행 코스 빌더 -->
+    <section id="view-explore" class="view-section active">
+      <div class="explore-layout">
+        <!-- 좌측: 카카오지도 -->
+        <div class="map-wrapper">
+          <div class="map-toolbar">
+            <span id="map-mode-badge" class="mode-badge">📍 검색 결과 표시 중</span>
+            <div class="map-btns">
+              <button id="btn-show-search-map" class="btn btn-secondary btn-sm">검색 마커</button>
+              <button id="btn-show-course-map" class="btn btn-primary btn-sm">코스 경로 그리기</button>
+            </div>
+          </div>
+          <div id="map" class="map-container"></div>
+        </div>
+
+        <!-- 중앙: API 검색 결과 및 반경 3km 주변 탐색 결과 -->
+        <div class="panel-box">
+          <div id="nearby-banner" class="nearby-banner hidden">
+            <span id="nearby-banner-text">반경 3km 내 맛집·숙박</span>
+            <button id="btn-exit-nearby" class="btn btn-secondary btn-sm">원래 검색으로</button>
+          </div>
+          <div id="status-text" class="status-text">데이터를 불러오는 중입니다...</div>
+          <div id="tour-list" class="card-stack"></div>
+        </div>
+
+        <!-- 우측: 나만의 여행 코스(동선) 빌더 -->
+        <div class="panel-box course-builder">
+          <div class="builder-header">
+            <h3>🧭 현재 여행 코스 동선</h3>
+            <button id="btn-clear-course" class="btn btn-secondary btn-sm">비우기</button>
+          </div>
+          <div class="course-summary">
+            <span>경유지: <strong id="draft-count">0</strong>곳</span>
+            <span>예상 직선거리: <strong id="draft-distance">0.0</strong> km</span>
+          </div>
+
+          <div id="draft-list" class="draft-list">
+            <div class="empty-draft">
+              가운데 목록에서 <strong>[+ 코스]</strong>를 눌러<br />나만의 여행 동선을 만들어 보세요!
+            </div>
+          </div>
+
+          <div class="save-course-box">
+            <input type="text" id="course-title-input" placeholder="코스 제목 (예: 강릉 1박 2일 힐링 코스)" />
+            <button id="btn-save-course" class="btn btn-success full">💾 내 여행 코스 저장하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 화면 2: 나의 여행 발자국 (스탬프 대시보드 & 지도) -->
+    <section id="view-footprints" class="view-section">
+      <div id="fp-login-notice" class="empty-box">
+        🔒 로그인하시면 '가고 싶은 곳'과 '다녀온 곳'을 스탬프 지도로 관리하고 지역 정복 통계를 확인할 수 있습니다.
+      </div>
+      <div id="fp-workspace" class="hidden">
+        <!-- 여행 통계 대시보드 -->
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-label">총 저장 장소</span>
+            <strong id="stat-total" class="stat-val">0곳</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">방문 완료 (스탬프)</span>
+            <strong id="stat-visited" class="stat-val accent-green">0곳</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">가고 싶은 곳 (위시)</span>
+            <strong id="stat-wish" class="stat-val accent-blue">0곳</strong>
+          </div>
+          <div class="stat-card wide">
+            <span class="stat-label">정복한 여행 지역</span>
+            <strong id="stat-regions" class="stat-regions">아직 방문 완료한 지역이 없습니다</strong>
+          </div>
+        </div>
+
+        <div class="fp-layout">
+          <div class="map-wrapper">
+            <div class="map-toolbar">
+              <span class="mode-badge">🗺️ 발자국 스탬프 지도 (🔵 가고 싶은 곳 / 🔴 다녀온 곳)</span>
+            </div>
+            <div id="fp-map" class="map-container" style="height: 480px;"></div>
+          </div>
+          <div id="fp-list" class="fp-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 화면 3: 저장된 내 여행 코스 보관함 -->
+    <section id="view-courses" class="view-section">
+      <div id="course-login-notice" class="empty-box">
+        🔒 로그인하시면 내가 설계한 여행 코스를 저장하고 언제든 지도에 다시 불러올 수 있습니다.
+      </div>
+      <div id="saved-courses-grid" class="courses-grid"></div>
+    </section>
+  </main>
+
+  <!-- 상세 소개(overview) + 실시간 여행자 한줄 팁 모달 -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="detail-title">상세 정보</h3>
+        <button id="btn-close-detail" class="close-btn">&times;</button>
+      </div>
+      <img id="detail-img" class="detail-img hidden" alt="대표 이미지" />
+      <p id="detail-addr" class="detail-meta"></p>
+      <p id="detail-tel" class="detail-meta"></p>
+      <div id="detail-overview" class="detail-overview">소개 정보를 불러오는 중...</div>
+
+      <!-- 기능 4: 실시간 여행자 한줄 팁 공유 게시판 -->
+      <div class="tips-section">
+        <h4>💬 여행자 실시간 한줄 팁</h4>
+        <form id="tip-form" class="tip-form">
+          <input type="text" id="tip-input" placeholder="방문 꿀팁이나 주차·맛집 정보를 남겨주세요 (로그인 필요)" required />
+          <button type="submit" class="btn btn-primary btn-sm">등록</button>
+        </form>
+        <div id="tips-list" class="tips-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 로그인 / 회원가입 모달 -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">로그인</h3>
+        <button id="btn-close-auth" class="close-btn">&times;</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div id="name-field-wrap" class="hidden">
+          <label class="input-label" for="auth-name">이름 (화면 표시명)</label>
+          <input type="text" id="auth-name" placeholder="예: 홍길동" />
+        </div>
+        <div>
+          <label class="input-label" for="auth-email">이메일 ID</label>
+          <input type="email" id="auth-email" placeholder="example@email.com" required />
+        </div>
+        <div>
+          <label class="input-label" for="auth-password">비밀번호</label>
+          <input type="password" id="auth-password" placeholder="6자 이상 입력" required />
+        </div>
+        <p id="auth-error" class="error-text"></p>
+        <button type="submit" id="btn-auth-submit" class="btn btn-primary full">로그인</button>
+      </form>
+      <div class="modal-footer">
+        <span id="auth-toggle-msg">아직 회원이 아니신가요?</span>
+        <button type="button" id="btn-toggle-auth" class="link-btn">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

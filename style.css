@@ -1,0 +1,177 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f5f8; color: #1e293b; }
+.hidden { display: none !important; }
+
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 28px; background: #0f3d68; color: #fff;
+}
+.logo { font-size: 1.2rem; font-weight: 700; }
+.auth-area { display: flex; align-items: center; gap: 12px; }
+.user-badge { background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+
+.btn { padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+.btn-primary { background: #1d6fd1; color: #fff; }
+.btn-primary:hover { background: #155ab0; }
+.btn-success { background: #059669; color: #fff; }
+.btn-success:hover { background: #047857; }
+.btn-warning { background: #d97706; color: #fff; }
+.btn-secondary { background: #e2e8f0; color: #334155; }
+.btn-outline { background: transparent; border: 1px solid #fff; color: #fff; }
+.btn-sm { padding: 5px 8px; font-size: 0.79rem; }
+.btn-danger { background: #dc2626; color: #fff; }
+.full { width: 100%; margin-top: 8px; }
+
+.container { max-width: 1440px; margin: 20px auto; padding: 0 16px; }
+
+.category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cat-btn {
+  padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 24px;
+  background: #fff; font-weight: 600; cursor: pointer;
+}
+.cat-btn.active { background: #0f3d68; color: #fff; border-color: #0f3d68; }
+
+.search-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; background: #fff;
+  padding: 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.search-bar select, .search-bar input {
+  padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+}
+.search-bar input { flex: 1; min-width: 220px; }
+
+.main-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.view-tab {
+  padding: 10px 18px; border: none; border-radius: 8px; background: #e2e8f0;
+  font-weight: 700; cursor: pointer;
+}
+.view-tab.active { background: #1d6fd1; color: #fff; }
+.view-section { display: none; }
+.view-section.active { display: block; }
+
+/* 탐색 3단 레이아웃 */
+.explore-layout { display: grid; grid-template-columns: 1.2fr 1.05fr 0.95fr; gap: 14px; }
+.map-wrapper { background: #fff; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.map-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.mode-badge { font-size: 0.83rem; font-weight: 700; color: #0f3d68; background: #e0f2fe; padding: 4px 10px; border-radius: 6px; }
+.map-btns { display: flex; gap: 6px; }
+.map-container { width: 100%; height: 590px; border-radius: 8px; background: #cbd5e1; }
+
+.panel-box { background: #fff; border-radius: 10px; padding: 14px; height: 646px; overflow-y: auto; }
+.nearby-banner {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+  padding: 8px 10px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; margin-bottom: 10px;
+}
+.status-text { font-size: 0.86rem; color: #64748b; margin-bottom: 10px; }
+
+.tour-card {
+  border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px; margin-bottom: 11px; background: #fff;
+}
+.tour-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+.no-img {
+  width: 100%; height: 85px; background: #f1f5f9; border-radius: 6px; margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.82rem;
+}
+.card-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+.card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+.card-info { font-size: 0.83rem; color: #475569; line-height: 1.45; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+
+/* 우측 코스 빌더 */
+.course-builder { display: flex; flex-direction: column; border: 2px solid #bfdbfe; }
+.builder-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.builder-header h3 { font-size: 1.05rem; color: #0f3d68; }
+.course-summary {
+  display: flex; justify-content: space-between; background: #f8fafc;
+  padding: 8px 12px; border-radius: 6px; font-size: 0.86rem; margin-bottom: 10px; border: 1px solid #e2e8f0;
+}
+.draft-list { flex: 1; overflow-y: auto; padding-right: 2px; }
+.empty-draft {
+  text-align: center; color: #64748b; font-size: 0.88rem; line-height: 1.6;
+  padding: 40px 12px; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;
+}
+.draft-item { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 8px; background: #fff; }
+.draft-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.step-num {
+  width: 24px; height: 24px; border-radius: 50%; background: #ef4444; color: #fff;
+  font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.draft-title { font-weight: 700; font-size: 0.92rem; flex: 1; }
+.draft-addr { font-size: 0.8rem; color: #64748b; margin-bottom: 6px; }
+.draft-memo { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.82rem; margin-bottom: 6px; }
+.draft-controls { display: flex; justify-content: flex-end; gap: 4px; }
+.save-course-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+.save-course-box input { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+
+/* 카카오맵 커스텀 오버레이 핀 */
+.map-pin {
+  background: #ef4444; color: #fff; border: 2px solid #fff; border-radius: 20px;
+  padding: 4px 10px; font-size: 12px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  white-space: nowrap;
+}
+.map-pin.wish { background: #2563eb; }
+.map-pin.visited { background: #dc2626; }
+
+/* 발자국 스탬프 탭 */
+.stats-bar { display: grid; grid-template-columns: repeat(3, 1fr) 2fr; gap: 12px; margin-bottom: 16px; }
+.stat-card { background: #fff; padding: 14px 18px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+.stat-label { display: block; font-size: 0.82rem; color: #64748b; margin-bottom: 4px; }
+.stat-val { font-size: 1.4rem; color: #0f3d68; }
+.accent-green { color: #059669; }
+.accent-blue { color: #1d6fd1; }
+.stat-regions { font-size: 0.95rem; color: #334155; }
+
+.fp-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+.fp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; max-height: 540px; overflow-y: auto; }
+.status-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-left: 4px; }
+.pill-wish { background: #dbeafe; color: #1d4ed8; }
+.pill-visited { background: #fee2e2; color: #b91c1c; }
+
+/* 저장된 코스 보관함 */
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.saved-course-card { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid #cbd5e1; }
+.saved-course-title { font-size: 1.1rem; font-weight: 700; color: #0f3d68; margin-bottom: 6px; }
+.saved-course-meta { font-size: 0.85rem; color: #475569; margin-bottom: 10px; }
+.saved-stops { list-style: none; border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-bottom: 12px; }
+.saved-stops li { font-size: 0.86rem; padding: 4px 0; color: #334155; }
+.empty-box { background: #fff; padding: 32px; border-radius: 10px; text-align: center; color: #475569; }
+
+/* 모달 및 한줄 팁 게시판 */
+.modal {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+}
+.modal-card { background: #fff; width: 100%; max-width: 380px; padding: 22px; border-radius: 12px; }
+.modal-wide { max-width: 600px; max-height: 88vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+.detail-img { width: 100%; max-height: 230px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+.detail-meta { font-size: 0.88rem; color: #475569; margin-bottom: 4px; }
+.detail-overview { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 0.92rem; line-height: 1.6; color: #334155; }
+
+.tips-section { margin-top: 18px; padding-top: 14px; border-top: 2px solid #e2e8f0; }
+.tips-section h4 { font-size: 0.98rem; color: #0f3d68; margin-bottom: 10px; }
+.tip-form { display: flex; gap: 6px; margin-bottom: 12px; }
+.tip-form input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; }
+.tips-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
+.tip-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: #f8fafc; padding: 8px 12px; border-radius: 6px; font-size: 0.86rem; border: 1px solid #e2e8f0;
+}
+.tip-author { font-weight: 700; color: #0f3d68; margin-right: 6px; }
+.tip-date { font-size: 0.75rem; color: #94a3b8; margin-left: 6px; }
+
+#auth-form { display: flex; flex-direction: column; gap: 10px; }
+.input-label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+#auth-form input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.error-text { color: #dc2626; font-size: 0.84rem; min-height: 18px; }
+.modal-footer { margin-top: 14px; text-align: center; font-size: 0.88rem; }
+.link-btn { background: none; border: none; color: #1d6fd1; font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .explore-layout, .fp-layout { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .map-container { height: 380px; }
+  .panel-box { height: auto; max-height: 500px; }
+}
